@@ -1,0 +1,1555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>City Boy Caps — Stay Up.</title>
+  <meta name="description" content="Premium urban trucker hats. Limited drops. City Boy Caps. Stay Up." />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --blue:    #1B6BEB;
+      --blue-dk: #1254C0;
+      --white:   #FFFFFF;
+      --off-white: #F5F5F3;
+      --grey:    #888;
+      --dark:    #0D0D0D;
+      --mid:     #1A1A1A;
+      --border:  #E5E5E5;
+      --font:    'Helvetica Neue', Helvetica, Arial, sans-serif;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--font); background: var(--white); color: var(--dark); overflow-x: hidden; }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+    button { cursor: pointer; border: none; background: none; font-family: inherit; color: inherit; }
+
+    /* PAGES */
+    .page { display: none; }
+    .page.active { display: block; }
+
+    /* ═══ NAV ═══ */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+      display: grid; grid-template-columns: 1fr auto 1fr;
+      align-items: center; height: 56px; padding: 0 24px;
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-left {
+      display: flex; gap: 28px; align-items: center;
+    }
+    .nav-left a, .nav-left button {
+      font-size: 11px; font-weight: 700; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--dark);
+      transition: color 0.15s; white-space: nowrap;
+    }
+    .nav-left a:hover, .nav-left button:hover { color: var(--blue); }
+    .nav-logo {
+      cursor: pointer; justify-self: center;
+      display: flex; align-items: center; background: none; border: none;
+      padding: 0;
+    }
+    .nav-logo img {
+      height: 38px; width: auto; display: block;
+      transition: opacity 0.2s;
+    }
+    .nav-logo:hover img { opacity: 0.75; }
+    .nav-right {
+      display: flex; gap: 20px; align-items: center; justify-content: flex-end;
+    }
+    .nav-right a, .nav-right button {
+      font-size: 11px; font-weight: 700; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--dark); transition: color 0.15s;
+    }
+    .nav-right a:hover, .nav-right button:hover { color: var(--blue); }
+    .nav-tiktok {
+      display: flex; align-items: center; gap: 6px;
+      background: var(--dark); color: var(--white) !important;
+      padding: 8px 14px; font-size: 11px; font-weight: 800;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      transition: background 0.2s !important; border-radius: 2px;
+    }
+    .nav-tiktok:hover { background: var(--blue) !important; color: var(--white) !important; }
+    .cart-count {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 18px; height: 18px; background: var(--blue); color: white;
+      border-radius: 50%; font-size: 9px; font-weight: 800;
+      margin-left: 4px; vertical-align: middle;
+    }
+
+    /* mobile nav */
+    .hamburger { display: none; flex-direction: column; gap: 4px; cursor: pointer; }
+    .hamburger span { width: 22px; height: 1.5px; background: var(--dark); transition: all 0.3s; }
+    .mobile-drawer {
+      display: none; position: fixed; top: 56px; left: 0; right: 0; bottom: 0;
+      background: var(--white); z-index: 199; padding: 40px 24px;
+      flex-direction: column; gap: 0; overflow-y: auto;
+    }
+    .mobile-drawer.open { display: flex; }
+    .mobile-nav-item {
+      font-size: 28px; font-weight: 900; letter-spacing: -0.01em;
+      text-transform: uppercase; padding: 16px 0;
+      border-bottom: 1px solid var(--border); cursor: pointer;
+      transition: color 0.15s; background: none; text-align: left;
+      width: 100%;
+    }
+    .mobile-nav-item:hover { color: var(--blue); }
+
+    /* ═══ HERO ═══ */
+    .hero {
+      margin-top: 56px; position: relative;
+      height: calc(100vh - 56px); min-height: 600px;
+      background: var(--dark); overflow: hidden;
+      display: flex; align-items: flex-end;
+    }
+    .hero-media {
+      position: absolute; inset: 0;
+      background: url('IMG_2678.jpg') center 30% / cover no-repeat;
+    }
+    /* Fallback if photo not yet in folder */
+    .hero-media::before {
+      content: '';
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse at 60% 40%, rgba(27,107,235,0.2) 0%, transparent 60%);
+    }
+    .hero-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.75) 0%, rgba(0,0,0,0.15) 50%, transparent 100%);
+    }
+    .hero-content {
+      position: relative; z-index: 2;
+      padding: 0 48px 56px; width: 100%;
+      display: flex; align-items: flex-end; justify-content: space-between;
+    }
+    .hero-headline {
+      font-size: clamp(72px, 14vw, 180px);
+      font-weight: 900; color: var(--white);
+      text-transform: uppercase; letter-spacing: -0.03em;
+      line-height: 0.88;
+    }
+    .hero-right {
+      display: flex; flex-direction: column; align-items: flex-end; gap: 24px;
+      padding-bottom: 8px;
+    }
+    .hero-product-name {
+      font-size: 11px; font-weight: 700; letter-spacing: 0.2em;
+      text-transform: uppercase; color: rgba(255,255,255,0.5);
+      text-align: right;
+    }
+    .hero-product-title {
+      font-size: 20px; font-weight: 900; color: white;
+      text-transform: uppercase; letter-spacing: 0.02em;
+      text-align: right;
+    }
+    .hero-price { font-size: 20px; font-weight: 900; color: var(--white); }
+    .hero-btn {
+      background: var(--white); color: var(--dark);
+      padding: 14px 32px; font-size: 11px; font-weight: 800;
+      letter-spacing: 0.14em; text-transform: uppercase;
+      transition: all 0.2s; border-radius: 2px;
+    }
+    .hero-btn:hover { background: var(--blue); color: var(--white); }
+    .hero-scroll-hint {
+      position: absolute; bottom: 24px; left: 50%; transform: translateX(-50%);
+      z-index: 3; display: flex; flex-direction: column; align-items: center; gap: 8px;
+      color: rgba(255,255,255,0.3); font-size: 9px; letter-spacing: 0.2em; text-transform: uppercase;
+    }
+    .hero-scroll-hint::after {
+      content: ''; width: 1px; height: 32px; background: rgba(255,255,255,0.2);
+    }
+
+    /* ═══ ANNOUNCEMENT / MARQUEE ═══ */
+    .announce {
+      background: var(--blue); padding: 11px 0; overflow: hidden;
+    }
+    .announce-track {
+      display: flex; gap: 56px; white-space: nowrap;
+      animation: marquee 20s linear infinite;
+    }
+    .announce-track span {
+      font-size: 10px; font-weight: 800; letter-spacing: 0.22em;
+      text-transform: uppercase; color: rgba(255,255,255,0.7); flex-shrink: 0;
+    }
+    .announce-track span.hi { color: white; }
+    @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+    /* ═══ CATEGORY NAV ═══ */
+    .cat-nav {
+      border-bottom: 1px solid var(--border);
+      padding: 0 40px; overflow-x: auto; display: flex;
+    }
+    .cat-nav::-webkit-scrollbar { display: none; }
+    .cat-nav a, .cat-nav button {
+      font-size: 11px; font-weight: 700; letter-spacing: 0.12em;
+      text-transform: uppercase; padding: 16px 20px; white-space: nowrap;
+      border-bottom: 2px solid transparent; transition: all 0.15s;
+      display: block; color: var(--grey);
+    }
+    .cat-nav a:hover, .cat-nav button:hover { color: var(--dark); }
+    .cat-nav a.active, .cat-nav button.active {
+      color: var(--dark); border-bottom-color: var(--dark);
+    }
+
+    /* ═══ FEATURED EDITORIAL SECTION ═══ */
+    .editorial {
+      display: grid; grid-template-columns: 1fr 1fr; height: 80vh; min-height: 500px;
+    }
+    .editorial-img {
+      background: #1A1A1A; position: relative; overflow: hidden;
+      display: flex; align-items: flex-end;
+    }
+    .editorial-img-media {
+      position: absolute; inset: 0;
+      background: url('Modelcityboy.png') center top / cover no-repeat;
+    }
+    .editorial-img-media::after { content: none; }
+    .editorial-img-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.5) 0%, transparent 50%);
+    }
+    .editorial-img-tag {
+      position: relative; z-index: 2; padding: 24px;
+      font-size: 9px; font-weight: 800; letter-spacing: 0.18em;
+      text-transform: uppercase; color: rgba(255,255,255,0.5);
+    }
+    .editorial-content {
+      background: var(--off-white); padding: 64px 56px;
+      display: flex; flex-direction: column; justify-content: center;
+    }
+    .editorial-eyebrow {
+      font-size: 10px; font-weight: 700; letter-spacing: 0.22em;
+      text-transform: uppercase; color: var(--blue); margin-bottom: 20px;
+    }
+    .editorial-title {
+      font-size: clamp(40px, 5vw, 64px); font-weight: 900;
+      text-transform: uppercase; letter-spacing: -0.03em;
+      line-height: 0.9; margin-bottom: 24px;
+    }
+    .editorial-body {
+      font-size: 15px; line-height: 1.7; color: var(--grey);
+      margin-bottom: 40px; max-width: 400px;
+    }
+    .editorial-price {
+      font-size: 28px; font-weight: 900; margin-bottom: 32px;
+    }
+    .btn-dark {
+      display: inline-block; background: var(--dark); color: var(--white);
+      padding: 15px 32px; font-size: 11px; font-weight: 800;
+      letter-spacing: 0.14em; text-transform: uppercase;
+      border-radius: 2px; transition: all 0.2s; cursor: pointer; border: none;
+      font-family: inherit;
+    }
+    .btn-dark:hover { background: var(--blue); }
+    .btn-outline {
+      display: inline-block; background: transparent; color: var(--dark);
+      padding: 15px 32px; font-size: 11px; font-weight: 800;
+      letter-spacing: 0.14em; text-transform: uppercase;
+      border: 1.5px solid var(--dark); border-radius: 2px;
+      transition: all 0.2s; cursor: pointer; font-family: inherit;
+      margin-left: 12px;
+    }
+    .btn-outline:hover { background: var(--dark); color: var(--white); }
+
+    /* ═══ PRODUCT GRID ═══ */
+    .products { padding: 64px 40px; }
+    .products-header {
+      display: flex; align-items: baseline; justify-content: space-between;
+      margin-bottom: 40px; flex-wrap: wrap; gap: 16px;
+    }
+    .products-header h2 {
+      font-size: 11px; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase;
+    }
+    .products-header a {
+      font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--blue); text-decoration: underline; cursor: pointer;
+    }
+    .products-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px;
+    }
+    .product-card {
+      cursor: pointer; position: relative; overflow: hidden;
+      background: var(--off-white);
+    }
+    .product-card:hover .product-img-inner { transform: scale(1.04); }
+    .product-img-wrap { aspect-ratio: 3/4; overflow: hidden; position: relative; }
+    .product-img-inner {
+      width: 100%; height: 100%;
+      background: #1a1a1a;
+      transition: transform 0.5s ease;
+      position: relative;
+    }
+    .product-img-inner img {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%;
+      object-fit: cover; display: block;
+    }
+    .product-badge {
+      position: absolute; top: 16px; left: 16px;
+      background: var(--dark); color: var(--white);
+      font-size: 8px; font-weight: 800; letter-spacing: 0.14em;
+      text-transform: uppercase; padding: 5px 10px;
+    }
+    .product-badge.blue { background: var(--blue); }
+    .product-info-strip { padding: 16px 20px 20px; }
+    .product-info-strip .name {
+      font-size: 13px; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.05em; margin-bottom: 4px;
+    }
+    .product-info-strip .sub {
+      font-size: 11px; color: var(--grey); margin-bottom: 10px;
+    }
+    .product-info-strip .price {
+      font-size: 14px; font-weight: 900;
+    }
+    .product-info-strip .price.grey { color: var(--grey); }
+    .product-quick-add {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      background: var(--dark); color: var(--white);
+      padding: 14px; font-size: 10px; font-weight: 800;
+      letter-spacing: 0.14em; text-transform: uppercase;
+      text-align: center; transform: translateY(100%);
+      transition: transform 0.25s; cursor: pointer; border: none;
+      font-family: inherit; width: 100%;
+    }
+    .product-card:hover .product-quick-add { transform: translateY(0); }
+
+    /* ═══ FULLBLEED CALLOUT ═══ */
+    .callout {
+      height: 70vh; min-height: 480px; position: relative;
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden;
+    }
+    .callout-bg {
+      position: absolute; inset: 0;
+      background: url('IMG_2678.jpg') center 60% / cover no-repeat;
+    }
+    .callout-overlay {
+      position: absolute; inset: 0; background: rgba(0,0,0,0.45);
+    }
+    .callout-content {
+      position: relative; z-index: 2; text-align: center; padding: 0 40px;
+    }
+    .callout-content p {
+      font-size: 10px; font-weight: 700; letter-spacing: 0.25em;
+      text-transform: uppercase; color: rgba(255,255,255,0.5); margin-bottom: 20px;
+    }
+    .callout-content h2 {
+      font-size: clamp(56px, 10vw, 130px); font-weight: 900; color: var(--white);
+      text-transform: uppercase; letter-spacing: -0.03em; line-height: 0.88;
+      margin-bottom: 40px;
+    }
+    .btn-white {
+      display: inline-block; background: var(--white); color: var(--dark);
+      padding: 15px 36px; font-size: 11px; font-weight: 800;
+      letter-spacing: 0.14em; text-transform: uppercase;
+      border-radius: 2px; transition: all 0.2s; cursor: pointer;
+      border: none; font-family: inherit;
+    }
+    .btn-white:hover { background: var(--blue); color: var(--white); }
+
+    /* ═══ BRAND STORY STRIP ═══ */
+    .brand-strip {
+      display: grid; grid-template-columns: 1fr 1fr 1fr;
+      border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+    }
+    .brand-strip-cell {
+      padding: 48px 40px;
+      border-right: 1px solid var(--border);
+    }
+    .brand-strip-cell:last-child { border-right: none; }
+    .strip-num {
+      font-size: 10px; font-weight: 700; letter-spacing: 0.18em;
+      text-transform: uppercase; color: var(--blue); margin-bottom: 16px;
+    }
+    .strip-title {
+      font-size: 18px; font-weight: 900; text-transform: uppercase;
+      letter-spacing: -0.01em; margin-bottom: 10px;
+    }
+    .strip-body { font-size: 13px; line-height: 1.7; color: var(--grey); }
+
+    /* ═══ EMAIL CAPTURE ═══ */
+    .email-section {
+      padding: 100px 40px; text-align: center;
+      background: var(--dark);
+    }
+    .email-section p.ey {
+      font-size: 10px; font-weight: 700; letter-spacing: 0.25em;
+      text-transform: uppercase; color: var(--blue); margin-bottom: 20px;
+    }
+    .email-section h2 {
+      font-size: clamp(36px, 6vw, 72px); font-weight: 900; color: var(--white);
+      text-transform: uppercase; letter-spacing: -0.03em; line-height: 0.9;
+      margin-bottom: 16px;
+    }
+    .email-section .sub {
+      font-size: 14px; color: rgba(255,255,255,0.4); margin-bottom: 48px;
+    }
+    .email-row { display: flex; justify-content: center; gap: 0; max-width: 420px; margin: 0 auto; }
+    .e-input {
+      flex: 1; padding: 15px 18px;
+      background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1);
+      border-right: none; color: var(--white); font-size: 13px;
+      font-family: inherit; outline: none; border-radius: 2px 0 0 2px;
+    }
+    .e-input::placeholder { color: rgba(255,255,255,0.25); }
+    .e-input:focus { border-color: var(--blue); }
+    .e-btn {
+      background: var(--blue); color: var(--white);
+      padding: 15px 24px; font-size: 10px; font-weight: 800;
+      letter-spacing: 0.16em; text-transform: uppercase; border: none;
+      border-radius: 0 2px 2px 0; cursor: pointer; font-family: inherit;
+      transition: background 0.2s; white-space: nowrap;
+    }
+    .e-btn:hover { background: var(--blue-dk); }
+    .e-fine { font-size: 11px; color: rgba(255,255,255,0.2); margin-top: 14px; }
+
+    /* ═══ SHOP PAGE ═══ */
+    .shop-hero {
+      margin-top: 56px; background: var(--dark);
+      padding: 80px 40px 56px; border-bottom: 1px solid #222;
+    }
+    .shop-hero h1 {
+      font-size: clamp(48px, 8vw, 96px); font-weight: 900; color: var(--white);
+      text-transform: uppercase; letter-spacing: -0.03em; line-height: 0.9;
+      margin-bottom: 12px;
+    }
+    .shop-hero p { font-size: 13px; color: rgba(255,255,255,0.4); letter-spacing: 0.04em; }
+    .shop-body { padding: 48px 40px; }
+    .shop-toolbar {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 40px; flex-wrap: wrap; gap: 16px;
+    }
+    .shop-filters { display: flex; gap: 8px; flex-wrap: wrap; }
+    .filter-pill {
+      padding: 8px 16px; border-radius: 30px;
+      border: 1px solid var(--border); font-size: 11px; font-weight: 700;
+      letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer;
+      transition: all 0.15s; background: var(--white); color: var(--grey);
+    }
+    .filter-pill:hover, .filter-pill.on { background: var(--dark); color: var(--white); border-color: var(--dark); }
+    .shop-count { font-size: 11px; color: var(--grey); letter-spacing: 0.08em; }
+    .shop-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; }
+
+    /* ═══ PRODUCT DETAIL PAGE ═══ */
+    .pdp { margin-top: 56px; display: grid; grid-template-columns: 1fr 1fr; min-height: calc(100vh - 56px); }
+    .pdp-gallery {
+      position: sticky; top: 56px; height: calc(100vh - 56px);
+      background: var(--off-white); display: flex; flex-direction: column;
+    }
+    .pdp-main-img {
+      flex: 1; background: var(--blue);
+      display: flex; align-items: center; justify-content: center; position: relative;
+    }
+    .pdp-main-img span {
+      font-size: 10px; font-weight: 700; letter-spacing: 0.18em;
+      text-transform: uppercase; color: rgba(255,255,255,0.15);
+    }
+    .pdp-thumbs {
+      display: flex; gap: 2px; padding: 2px; background: var(--off-white);
+    }
+    .pdp-thumb {
+      width: 80px; height: 80px; cursor: pointer; position: relative;
+      overflow: hidden; flex-shrink: 0;
+      border: 2px solid transparent; transition: border-color 0.2s;
+    }
+    .pdp-thumb.active { border-color: var(--dark); }
+    .pdp-thumb-inner {
+      width: 100%; height: 100%; position: relative;
+    }
+    .pdp-thumb-inner img {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%; object-fit: cover; display: block;
+    }
+    /* Color swatches */
+    .color-label-row {
+      display: flex; justify-content: space-between;
+      font-size: 10px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+    .color-label-row span.selected-color { color: var(--dark); font-weight: 900; }
+    .swatches { display: flex; gap: 10px; margin-bottom: 32px; }
+    .swatch {
+      width: 36px; height: 36px; border-radius: 50%; cursor: pointer;
+      border: 2px solid transparent; transition: all 0.15s;
+      position: relative; box-shadow: inset 0 0 0 1px rgba(0,0,0,0.1);
+    }
+    .swatch:hover { transform: scale(1.1); }
+    .swatch.on { border-color: var(--dark); box-shadow: 0 0 0 3px var(--white), 0 0 0 5px var(--dark); }
+    .swatch-brown { background: #8B5E3C; }
+    .swatch-green  { background: #2D6A4F; }
+    .swatch-blue   { background: #1B6BEB; }
+    .pdp-info {
+      padding: 56px 48px; overflow-y: auto;
+      display: flex; flex-direction: column;
+    }
+    .pdp-breadcrumb {
+      font-size: 10px; font-weight: 700; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--grey); margin-bottom: 32px;
+      cursor: pointer;
+    }
+    .pdp-breadcrumb:hover { color: var(--dark); }
+    .pdp-eyebrow {
+      font-size: 10px; font-weight: 700; letter-spacing: 0.2em;
+      text-transform: uppercase; color: var(--blue); margin-bottom: 12px;
+    }
+    .pdp-name {
+      font-size: clamp(32px, 4vw, 52px); font-weight: 900;
+      text-transform: uppercase; letter-spacing: -0.02em;
+      line-height: 0.9; margin-bottom: 8px;
+    }
+    .pdp-sub { font-size: 13px; color: var(--grey); margin-bottom: 28px; }
+    .pdp-price { font-size: 28px; font-weight: 900; margin-bottom: 40px; }
+    hr.pdp-divider { border: none; border-top: 1px solid var(--border); margin: 0 0 32px; }
+    .size-label-row {
+      display: flex; justify-content: space-between;
+      font-size: 10px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+    .size-label-row a { color: var(--blue); text-decoration: underline; cursor: pointer; }
+    .sizes { display: flex; gap: 8px; margin-bottom: 32px; flex-wrap: wrap; }
+    .sz {
+      height: 44px; min-width: 52px; padding: 0 12px;
+      border: 1px solid var(--border); font-size: 12px; font-weight: 700;
+      cursor: pointer; transition: all 0.15s; background: var(--white);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .sz:hover, .sz.on { background: var(--dark); color: var(--white); border-color: var(--dark); }
+    .pdp-atc {
+      width: 100%; padding: 18px; background: var(--dark); color: var(--white);
+      font-size: 11px; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase;
+      border: none; cursor: pointer; font-family: inherit; transition: background 0.2s;
+      margin-bottom: 10px;
+    }
+    .pdp-atc:hover { background: var(--blue); }
+    .pdp-now {
+      width: 100%; padding: 18px; background: var(--blue); color: var(--white);
+      font-size: 11px; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase;
+      border: none; cursor: pointer; font-family: inherit; transition: background 0.2s;
+      margin-bottom: 32px;
+    }
+    .pdp-now:hover { background: var(--blue-dk); }
+    .pdp-features { margin-bottom: 40px; }
+    .pdp-feat {
+      display: flex; gap: 16px; padding: 14px 0;
+      border-bottom: 1px solid var(--border); font-size: 13px;
+    }
+    .pdp-feat:first-child { border-top: 1px solid var(--border); }
+    .pdp-feat-icon { color: var(--blue); width: 20px; flex-shrink: 0; font-size: 16px; }
+    .pdp-feat-text strong { display: block; font-weight: 700; margin-bottom: 2px; }
+    .pdp-feat-text span { color: var(--grey); font-size: 12px; }
+    .pdp-trust {
+      display: flex; flex-wrap: wrap; gap: 20px; padding-top: 24px;
+    }
+    .trust-badge {
+      display: flex; align-items: center; gap: 6px;
+      font-size: 10px; font-weight: 700; letter-spacing: 0.08em;
+      text-transform: uppercase; color: var(--grey);
+    }
+    .trust-badge svg { color: var(--blue); }
+
+    /* ═══ ABOUT PAGE ═══ */
+    .about-hero {
+      margin-top: 56px; height: 70vh; min-height: 480px;
+      background: var(--dark); position: relative; overflow: hidden;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .about-hero-bg {
+      position: absolute; inset: 0;
+      background: url('IMG_2678.jpg') center 25% / cover no-repeat;
+    }
+    .about-hero-content {
+      position: relative; z-index: 2; text-align: center; padding: 0 40px;
+    }
+    .about-hero-content h1 {
+      font-size: clamp(56px, 10vw, 120px); font-weight: 900; color: var(--white);
+      text-transform: uppercase; letter-spacing: -0.03em; line-height: 0.88;
+    }
+    .about-hero-content h1 em { color: var(--blue); font-style: normal; }
+    .about-hero-content p {
+      font-size: 16px; color: rgba(255,255,255,0.5); margin-top: 24px;
+      max-width: 480px; margin-left: auto; margin-right: auto; line-height: 1.7;
+    }
+    .manifesto-section {
+      padding: 100px 40px; background: var(--off-white);
+    }
+    .manifesto-inner { max-width: 800px; margin: 0 auto; }
+    .manifesto-line {
+      font-size: clamp(20px, 3vw, 32px); font-weight: 900;
+      text-transform: uppercase; letter-spacing: -0.01em; line-height: 1.2;
+      color: var(--border); margin-bottom: 16px; transition: color 0.3s;
+    }
+    .manifesto-line.lit { color: var(--dark); }
+    .manifesto-line.blue { color: var(--blue); }
+    .story-section { padding: 100px 40px; max-width: 820px; margin: 0 auto; }
+    .story-section .eyebrow {
+      font-size: 10px; font-weight: 700; letter-spacing: 0.2em;
+      text-transform: uppercase; color: var(--blue); margin-bottom: 20px;
+    }
+    .story-section h2 {
+      font-size: clamp(36px, 5vw, 60px); font-weight: 900;
+      text-transform: uppercase; letter-spacing: -0.02em; line-height: 0.9;
+      margin-bottom: 48px;
+    }
+    .story-section p {
+      font-size: 17px; line-height: 1.8; color: var(--grey); margin-bottom: 24px;
+    }
+    .story-section p strong { color: var(--dark); }
+    .story-section .pull {
+      font-size: clamp(24px, 3.5vw, 36px); font-weight: 900;
+      text-transform: uppercase; letter-spacing: -0.01em; line-height: 1.1;
+      padding: 48px 0 48px 32px; border-left: 3px solid var(--blue);
+      color: var(--dark); margin: 48px 0;
+    }
+    .story-section .pull em { color: var(--blue); font-style: normal; }
+    .values-section {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 0;
+    }
+    .val {
+      padding: 64px; border: 1px solid var(--border);
+      margin: -1px 0 0 -1px;
+    }
+    .val.inv { background: var(--dark); }
+    .val.blue-bg { background: var(--blue); }
+    .val-n {
+      font-size: 10px; font-weight: 700; letter-spacing: 0.2em;
+      text-transform: uppercase; color: var(--blue); margin-bottom: 20px;
+    }
+    .val.inv .val-n, .val.blue-bg .val-n { color: rgba(255,255,255,0.4); }
+    .val-title {
+      font-size: 22px; font-weight: 900; text-transform: uppercase;
+      letter-spacing: 0.01em; margin-bottom: 12px;
+    }
+    .val.inv .val-title, .val.blue-bg .val-title { color: var(--white); }
+    .val-body { font-size: 14px; line-height: 1.7; color: var(--grey); }
+    .val.inv .val-body { color: rgba(255,255,255,0.4); }
+    .val.blue-bg .val-body { color: rgba(255,255,255,0.75); }
+
+    /* ═══ FAQ ═══ */
+    .faq-page { margin-top: 56px; }
+    .faq-page-hero {
+      background: var(--dark); padding: 80px 40px 56px;
+    }
+    .faq-page-hero h1 {
+      font-size: clamp(48px, 8vw, 96px); font-weight: 900; color: var(--white);
+      text-transform: uppercase; letter-spacing: -0.03em; line-height: 0.9;
+    }
+    .faq-page-hero p { font-size: 14px; color: rgba(255,255,255,0.4); margin-top: 12px; }
+    .faq-body { padding: 64px 40px; max-width: 840px; }
+    .faq-cat {
+      font-size: 10px; font-weight: 700; letter-spacing: 0.2em;
+      text-transform: uppercase; color: var(--blue);
+      margin: 48px 0 16px; display: block;
+    }
+    .faq-cat:first-child { margin-top: 0; }
+    .faq-item { border-bottom: 1px solid var(--border); }
+    .faq-q {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 20px 0; cursor: pointer; font-size: 15px; font-weight: 700;
+      transition: color 0.15s; user-select: none;
+    }
+    .faq-q:hover { color: var(--blue); }
+    .faq-icon { font-size: 18px; color: var(--blue); transition: transform 0.25s; flex-shrink: 0; margin-left: 16px; }
+    .faq-item.open .faq-icon { transform: rotate(45deg); }
+    .faq-ans { display: none; padding: 0 0 20px; font-size: 14px; line-height: 1.7; color: var(--grey); }
+    .faq-item.open .faq-ans { display: block; }
+
+    /* ═══ CONTACT ═══ */
+    .contact-page { margin-top: 56px; }
+    .contact-page-hero {
+      background: var(--dark); padding: 80px 40px 56px;
+    }
+    .contact-page-hero h1 {
+      font-size: clamp(48px, 7vw, 88px); font-weight: 900; color: var(--white);
+      text-transform: uppercase; letter-spacing: -0.03em; line-height: 0.9;
+    }
+    .contact-page-hero p { font-size: 14px; color: rgba(255,255,255,0.4); margin-top: 12px; }
+    .contact-body {
+      display: grid; grid-template-columns: 1fr 2fr;
+      gap: 0; min-height: 60vh;
+    }
+    .contact-sidebar {
+      padding: 64px 48px; background: var(--off-white);
+      border-right: 1px solid var(--border);
+    }
+    .contact-info-label {
+      font-size: 10px; font-weight: 700; letter-spacing: 0.16em;
+      text-transform: uppercase; color: var(--grey); margin-bottom: 6px;
+    }
+    .contact-info-val {
+      font-size: 15px; font-weight: 700; margin-bottom: 32px;
+    }
+    .contact-info-val a { color: var(--blue); }
+    .contact-note {
+      margin-top: 40px; padding: 24px;
+      background: var(--dark); color: var(--white);
+    }
+    .contact-note strong {
+      display: block; font-size: 13px; font-weight: 900;
+      text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 8px;
+    }
+    .contact-note p { font-size: 13px; color: rgba(255,255,255,0.5); line-height: 1.6; }
+    .contact-form-wrap { padding: 64px 56px; }
+    .contact-form-wrap h3 {
+      font-size: 22px; font-weight: 900; text-transform: uppercase;
+      letter-spacing: -0.01em; margin-bottom: 40px;
+    }
+    .form-row { margin-bottom: 20px; }
+    .f-label {
+      display: block; font-size: 10px; font-weight: 700; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--grey); margin-bottom: 8px;
+    }
+    .f-input, .f-select, .f-textarea {
+      width: 100%; padding: 14px 16px;
+      background: var(--off-white); border: 1px solid var(--border);
+      font-size: 14px; font-family: inherit; color: var(--dark);
+      outline: none; transition: border-color 0.15s; border-radius: 0;
+    }
+    .f-input:focus, .f-select:focus, .f-textarea:focus { border-color: var(--dark); }
+    .f-textarea { resize: vertical; min-height: 130px; }
+    .f-submit {
+      width: 100%; background: var(--dark); color: var(--white);
+      padding: 16px; font-size: 11px; font-weight: 800; letter-spacing: 0.16em;
+      text-transform: uppercase; border: none; cursor: pointer; font-family: inherit;
+      transition: background 0.2s;
+    }
+    .f-submit:hover { background: var(--blue); }
+
+    /* ═══ FOOTER ═══ */
+    footer {
+      background: var(--dark); padding: 72px 40px 32px;
+      border-top: 1px solid #1a1a1a;
+    }
+    .footer-main {
+      display: grid; grid-template-columns: 1.8fr 1fr 1fr 1fr;
+      gap: 56px; max-width: 1400px; margin: 0 auto;
+      padding-bottom: 56px; border-bottom: 1px solid rgba(255,255,255,0.06);
+      margin-bottom: 32px;
+    }
+    .footer-brand .logo-text {
+      font-size: 20px; font-weight: 900; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--white); margin-bottom: 16px;
+    }
+    .footer-brand .logo-text span { color: var(--blue); }
+    .footer-brand p {
+      font-size: 13px; line-height: 1.7;
+      color: rgba(255,255,255,0.3); margin-bottom: 28px;
+    }
+    .footer-tagline {
+      font-size: 32px; font-weight: 900; color: var(--blue);
+      text-transform: uppercase; letter-spacing: -0.01em;
+    }
+    .footer-col-title {
+      font-size: 10px; font-weight: 700; letter-spacing: 0.18em;
+      text-transform: uppercase; color: rgba(255,255,255,0.3); margin-bottom: 20px;
+    }
+    .footer-links { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+    .footer-links li button, .footer-links li a {
+      font-size: 13px; color: rgba(255,255,255,0.4);
+      transition: color 0.15s; background: none; border: none;
+      font-family: inherit; cursor: pointer; text-align: left;
+    }
+    .footer-links li button:hover, .footer-links li a:hover { color: var(--white); }
+    .footer-bottom {
+      max-width: 1400px; margin: 0 auto;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;
+    }
+    .footer-copy { font-size: 11px; color: rgba(255,255,255,0.15); letter-spacing: 0.05em; }
+    .footer-social { display: flex; gap: 20px; }
+    .footer-social a {
+      font-size: 10px; font-weight: 700; letter-spacing: 0.14em;
+      text-transform: uppercase; color: rgba(255,255,255,0.25); transition: color 0.15s;
+    }
+    .footer-social a:hover { color: var(--blue); }
+
+    /* ═══ RESPONSIVE ═══ */
+    @media (max-width: 1024px) {
+      .products-grid { grid-template-columns: repeat(3, 1fr); }
+      .footer-main { grid-template-columns: 1fr 1fr; gap: 40px; }
+    }
+    @media (max-width: 860px) {
+      .nav-left, .nav-right { display: none; }
+      .hamburger { display: flex; }
+      .editorial { grid-template-columns: 1fr; height: auto; }
+      .editorial-img { height: 50vw; min-height: 300px; }
+      .editorial-content { padding: 48px 32px; }
+      .products-grid { grid-template-columns: repeat(2, 1fr); }
+      .shop-grid { grid-template-columns: repeat(2, 1fr); }
+      .brand-strip { grid-template-columns: 1fr; }
+      .brand-strip-cell { border-right: none; border-bottom: 1px solid var(--border); }
+      .brand-strip-cell:last-child { border-bottom: none; }
+      .pdp { grid-template-columns: 1fr; }
+      .pdp-gallery { position: static; height: auto; }
+      .pdp-main-img { height: 80vw; }
+      .pdp-info { padding: 40px 24px; }
+      .values-section { grid-template-columns: 1fr; }
+      .contact-body { grid-template-columns: 1fr; }
+      .contact-sidebar { border-right: none; border-bottom: 1px solid var(--border); padding: 48px 32px; }
+      .contact-form-wrap { padding: 48px 32px; }
+      .hero-content { padding: 0 24px 40px; flex-direction: column; align-items: flex-start; gap: 32px; }
+      .hero-right { align-items: flex-start; }
+      .footer-main { grid-template-columns: 1fr 1fr; }
+      nav { padding: 0 24px; }
+      .products { padding: 48px 24px; }
+      .shop-body { padding: 40px 24px; }
+      .faq-body { padding: 48px 24px; }
+    }
+    @media (max-width: 560px) {
+      .products-grid, .shop-grid { grid-template-columns: repeat(2, 1fr); }
+      .val { padding: 40px 24px; }
+      footer { padding: 56px 24px 24px; }
+      .footer-main { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══════════════════ NAV ══════════════════ -->
+<nav>
+  <div class="nav-left">
+    <button onclick="showPage('shop'); setCat('truckers')">Truckers</button>
+    <button onclick="showPage('shop'); setCat('all')">New Arrivals</button>
+    <button onclick="showPage('shop'); setCat('all')">Collections</button>
+  </div>
+  <button class="nav-logo" onclick="showPage('home')">
+    <img src="logo_nav.png" alt="City Boy Caps" />
+  </button>
+  <div class="nav-right">
+    <button onclick="showPage('about')">About</button>
+    <button onclick="showPage('contact')">Contact</button>
+    <a href="https://www.tiktok.com/@cityboycaps/shop" target="_blank" class="nav-tiktok">
+      ↗ TikTok Shop
+    </a>
+  </div>
+  <div class="hamburger" onclick="toggleMenu()" id="ham">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+<div class="mobile-drawer" id="mobileDrawer">
+  <button class="mobile-nav-item" onclick="showPage('shop'); toggleMenu()">Shop</button>
+  <button class="mobile-nav-item" onclick="showPage('about'); toggleMenu()">About</button>
+  <button class="mobile-nav-item" onclick="showPage('faq'); toggleMenu()">FAQ</button>
+  <button class="mobile-nav-item" onclick="showPage('contact'); toggleMenu()">Contact</button>
+</div>
+
+<!-- ══════════════════ HOME PAGE ══════════════════ -->
+<div class="page active" id="page-home">
+
+  <!-- HERO — full bleed -->
+  <div class="hero" style="margin-top:56px;">
+    <div class="hero-media"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <h1 class="hero-headline">Stay<br/>Up.</h1>
+      <div class="hero-right">
+        <div>
+          <div class="hero-product-name">Drop 001 — Limited Run</div>
+          <div class="hero-product-title">The City Trucker</div>
+        </div>
+        <div class="hero-price">$45</div>
+        <button class="hero-btn" onclick="showPage('product')">Shop Now</button>
+      </div>
+    </div>
+    <div class="hero-scroll-hint">Scroll</div>
+  </div>
+
+  <!-- ANNOUNCE MARQUEE -->
+  <div class="announce">
+    <div class="announce-track">
+      <span class="hi">Stay Up</span><span>—</span><span>City Boy Caps</span><span>—</span>
+      <span class="hi">Drop 001 Live Now</span><span>—</span><span>Free Shipping $75+</span><span>—</span>
+      <span class="hi">Stay Up</span><span>—</span><span>City Boy Caps</span><span>—</span>
+      <span class="hi">Drop 001 Live Now</span><span>—</span><span>Free Shipping $75+</span><span>—</span>
+      <span class="hi">Stay Up</span><span>—</span><span>City Boy Caps</span><span>—</span>
+      <span class="hi">Drop 001 Live Now</span><span>—</span><span>Free Shipping $75+</span><span>—</span>
+    </div>
+  </div>
+
+  <!-- CATEGORY NAV -->
+  <div class="cat-nav">
+    <button class="active" onclick="showPage('shop'); setCat('all')">All</button>
+    <button onclick="showPage('shop'); setCat('truckers')">Truckers</button>
+    <button onclick="showPage('shop'); setCat('all')">New Arrivals</button>
+    <button onclick="showPage('shop'); setCat('all')">Limited Drops</button>
+    <button onclick="showPage('shop'); setCat('all')">Last Chance</button>
+  </div>
+
+  <!-- EDITORIAL FEATURE -->
+  <div class="editorial">
+    <div class="editorial-img">
+      <div class="editorial-img-media"></div>
+      <div class="editorial-img-overlay"></div>
+      <div class="editorial-img-tag">Drop 001 — The City Trucker</div>
+    </div>
+    <div class="editorial-content">
+      <div class="editorial-eyebrow">New Drop — Available Now</div>
+      <h2 class="editorial-title">The City<br/>Trucker</h2>
+      <p class="editorial-body">Structured front. Breathable mesh back. Embroidered logo. Built for the block, made for long days. This is Drop 001 — and when it's gone, it's gone.</p>
+      <div class="editorial-price">$45</div>
+      <button class="btn-dark" onclick="showPage('product')">Shop The Drop</button>
+      <button class="btn-outline" onclick="showPage('shop')">View All</button>
+    </div>
+  </div>
+
+  <!-- PRODUCT GRID -->
+  <div class="products">
+    <div class="products-header">
+      <h2>Drop 001</h2>
+      <a onclick="showPage('shop')">View All →</a>
+    </div>
+    <div class="products-grid">
+      <div class="product-card" onclick="showPage('product'); setColor('blue')">
+        <div class="product-img-wrap">
+          <div class="product-img-inner"><img src="sku_blue.png" alt="City Boy Caps — Blue Trucker" /></div>
+          <div class="product-badge blue">Drop 001</div>
+        </div>
+        <div class="product-info-strip">
+          <div class="name">The City Trucker</div>
+          <div class="sub">Blue — Suede Front / Mesh Back</div>
+          <div class="price">$45</div>
+        </div>
+        <button class="product-quick-add" data-color="blue">Quick Add</button>
+      </div>
+      <div class="product-card" onclick="showPage('product'); setColor('brown')">
+        <div class="product-img-wrap">
+          <div class="product-img-inner"><img src="sku_brown.png" alt="City Boy Caps — Brown Trucker" /></div>
+          <div class="product-badge blue">Drop 001</div>
+        </div>
+        <div class="product-info-strip">
+          <div class="name">The City Trucker</div>
+          <div class="sub">Brown — Suede Front / Mesh Back</div>
+          <div class="price">$45</div>
+        </div>
+        <button class="product-quick-add" data-color="brown">Quick Add</button>
+      </div>
+      <div class="product-card" onclick="showPage('product'); setColor('green')">
+        <div class="product-img-wrap">
+          <div class="product-img-inner"><img src="sku_green.png" alt="City Boy Caps — Green Trucker" /></div>
+          <div class="product-badge blue">Drop 001</div>
+        </div>
+        <div class="product-info-strip">
+          <div class="name">The City Trucker</div>
+          <div class="sub">Green — Suede Front / Mesh Back</div>
+          <div class="price">$45</div>
+        </div>
+        <button class="product-quick-add" data-color="green">Quick Add</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FULL BLEED CALLOUT -->
+  <div class="callout">
+    <div class="callout-bg"></div>
+    <div class="callout-overlay"></div>
+    <div class="callout-content">
+      <p>City Boy Caps</p>
+      <h2>Drop 001.<br/>Limited Units.</h2>
+      <button class="btn-white" onclick="showPage('shop')">Shop Now</button>
+    </div>
+  </div>
+
+  <!-- BRAND PILLARS STRIP -->
+  <div class="brand-strip">
+    <div class="brand-strip-cell">
+      <div class="strip-num">01 — Quality</div>
+      <div class="strip-title">Premium Construction</div>
+      <p class="strip-body">Every cap starts with materials that earn it. No shortcuts on structure, stitching, or finish.</p>
+    </div>
+    <div class="brand-strip-cell">
+      <div class="strip-num">02 — Scarcity</div>
+      <div class="strip-title">Limited Drops Only</div>
+      <p class="strip-body">We don't flood the market. Every release is intentional, numbered, and finite.</p>
+    </div>
+    <div class="brand-strip-cell">
+      <div class="strip-num">03 — Identity</div>
+      <div class="strip-title">Urban DNA</div>
+      <p class="strip-body">Designed by city people for city people. Every stitch carries the energy of the street.</p>
+    </div>
+  </div>
+
+  <!-- EMAIL CAPTURE -->
+  <div class="email-section">
+    <p class="ey">Drop Alerts</p>
+    <h2>Be First<br/>In Line.</h2>
+    <p class="sub">Every drop sells out. Get early access before anyone else.</p>
+    <div class="email-row">
+      <input class="e-input" type="email" placeholder="your@email.com" id="emailHome" />
+      <button class="e-btn" onclick="submitEmail('emailHome', this)">Stay Up</button>
+    </div>
+    <p class="e-fine">No spam. Just drops.</p>
+  </div>
+
+</div><!-- /HOME -->
+
+
+<!-- ══════════════════ SHOP PAGE ══════════════════ -->
+<div class="page" id="page-shop">
+  <div class="shop-hero">
+    <h1>The Shop</h1>
+    <p>Limited runs. Premium feel. Built for the city.</p>
+  </div>
+  <div class="shop-body">
+    <div class="shop-toolbar">
+      <div class="shop-filters">
+        <button class="filter-pill on" onclick="filterPill(this)">All</button>
+        <button class="filter-pill" onclick="filterPill(this)">Truckers</button>
+        <button class="filter-pill" onclick="filterPill(this)">New Arrivals</button>
+        <button class="filter-pill" onclick="filterPill(this)">Limited</button>
+      </div>
+      <div class="shop-count">3 Colorways</div>
+    </div>
+    <div class="shop-grid">
+      <div class="product-card" onclick="showPage('product'); setColor('blue')">
+        <div class="product-img-wrap">
+          <div class="product-img-inner"><img src="sku_blue.png" alt="City Boy Caps — Blue" /></div>
+          <div class="product-badge blue">Drop 001</div>
+        </div>
+        <div class="product-info-strip">
+          <div class="name">The City Trucker</div>
+          <div class="sub">Blue — SKU 3141</div>
+          <div class="price">$45</div>
+        </div>
+        <button class="product-quick-add" data-color="blue">Quick Add</button>
+      </div>
+      <div class="product-card" onclick="showPage('product'); setColor('brown')">
+        <div class="product-img-wrap">
+          <div class="product-img-inner"><img src="sku_brown.png" alt="City Boy Caps — Brown" /></div>
+          <div class="product-badge blue">Drop 001</div>
+        </div>
+        <div class="product-info-strip">
+          <div class="name">The City Trucker</div>
+          <div class="sub">Brown — SKU 3138</div>
+          <div class="price">$45</div>
+        </div>
+        <button class="product-quick-add" data-color="brown">Quick Add</button>
+      </div>
+      <div class="product-card" onclick="showPage('product'); setColor('green')">
+        <div class="product-img-wrap">
+          <div class="product-img-inner"><img src="sku_green.png" alt="City Boy Caps — Green" /></div>
+          <div class="product-badge blue">Drop 001</div>
+        </div>
+        <div class="product-info-strip">
+          <div class="name">The City Trucker</div>
+          <div class="sub">Green — SKU 3139</div>
+          <div class="price">$45</div>
+        </div>
+        <button class="product-quick-add" data-color="green">Quick Add</button>
+      </div>
+    </div>
+  </div>
+  <div class="email-section">
+    <p class="ey">Never Miss a Drop</p>
+    <h2>Get Early<br/>Access.</h2>
+    <p class="sub">New drops sell out fast. Be the first to know.</p>
+    <div class="email-row">
+      <input class="e-input" type="email" placeholder="your@email.com" id="emailShop" />
+      <button class="e-btn" onclick="submitEmail('emailShop', this)">Notify Me</button>
+    </div>
+  </div>
+</div><!-- /SHOP -->
+
+
+<!-- ══════════════════ PRODUCT PAGE ══════════════════ -->
+<div class="page" id="page-product">
+  <div class="pdp">
+    <!-- Gallery -->
+    <div class="pdp-gallery">
+      <div class="pdp-main-img" id="pdpMainImg">
+        <img src="sku_blue.png" id="pdpMainImgEl" alt="City Boy Caps Trucker" style="width:100%;height:100%;object-fit:cover;" />
+      </div>
+      <div class="pdp-thumbs">
+        <div class="pdp-thumb active" onclick="switchColor('blue', this)">
+          <div class="pdp-thumb-inner"><img src="sku_blue.png" alt="Blue" /></div>
+        </div>
+        <div class="pdp-thumb" onclick="switchColor('brown', this)">
+          <div class="pdp-thumb-inner"><img src="sku_brown.png" alt="Brown" /></div>
+        </div>
+        <div class="pdp-thumb" onclick="switchColor('green', this)">
+          <div class="pdp-thumb-inner"><img src="sku_green.png" alt="Green" /></div>
+        </div>
+      </div>
+    </div>
+    <!-- Info -->
+    <div class="pdp-info">
+      <div class="pdp-breadcrumb" onclick="showPage('shop')">← Shop</div>
+      <div class="pdp-eyebrow">Drop 001 — Limited Run</div>
+      <h1 class="pdp-name">The City<br/>Trucker</h1>
+      <p class="pdp-sub" id="pdpSub">Blue — Suede Front / Mesh Back — Snapback</p>
+      <div class="pdp-price">$45</div>
+      <hr class="pdp-divider"/>
+      <div class="color-label-row">
+        <span>Color</span>
+        <span class="selected-color" id="selectedColorLabel">Blue</span>
+      </div>
+      <div class="swatches">
+        <div class="swatch swatch-blue on" onclick="switchColor('blue', null, this)" title="Blue"></div>
+        <div class="swatch swatch-brown" onclick="switchColor('brown', null, this)" title="Brown"></div>
+        <div class="swatch swatch-green" onclick="switchColor('green', null, this)" title="Green"></div>
+      </div>
+      <div class="size-label-row">
+        <span>Size</span>
+        <a>Size Guide</a>
+      </div>
+      <div class="sizes">
+        <button class="sz on">O/S</button>
+      </div>
+      <button class="pdp-atc" onclick="cbcBuyColor(window.currentColor || 'blue', this)">Add to Cart</button>
+      <button class="pdp-now">Buy Now</button>
+      <div class="pdp-features">
+        <div class="pdp-feat">
+          <div class="pdp-feat-icon">→</div>
+          <div class="pdp-feat-text">
+            <strong>Structured 5-Panel Front</strong>
+            <span>Holds its shape. Looks right from day one.</span>
+          </div>
+        </div>
+        <div class="pdp-feat">
+          <div class="pdp-feat-icon">→</div>
+          <div class="pdp-feat-text">
+            <strong>Breathable Mesh Back</strong>
+            <span>6-panel mesh keeps air moving on long days.</span>
+          </div>
+        </div>
+        <div class="pdp-feat">
+          <div class="pdp-feat-icon">→</div>
+          <div class="pdp-feat-text">
+            <strong>Snapback Closure</strong>
+            <span>Adjustable. One size fits most.</span>
+          </div>
+        </div>
+        <div class="pdp-feat">
+          <div class="pdp-feat-icon">→</div>
+          <div class="pdp-feat-text">
+            <strong>Embroidered Logo</strong>
+            <span>Stitched, not printed. Quality you can feel.</span>
+          </div>
+        </div>
+        <div class="pdp-feat">
+          <div class="pdp-feat-icon">→</div>
+          <div class="pdp-feat-text">
+            <strong>Limited Run</strong>
+            <span>When it's gone, it's gone. No restocks.</span>
+          </div>
+        </div>
+      </div>
+      <div class="pdp-trust">
+        <div class="trust-badge">✓ Free Shipping $75+</div>
+        <div class="trust-badge">✓ 30-Day Returns</div>
+        <div class="trust-badge">✓ Secure Checkout</div>
+      </div>
+    </div>
+  </div>
+</div><!-- /PRODUCT -->
+
+
+<!-- ══════════════════ ABOUT PAGE ══════════════════ -->
+<div class="page" id="page-about">
+  <div class="about-hero">
+    <div class="about-hero-bg"></div>
+    <div class="about-hero-content">
+      <h1>Born in<br/>the <em>City.</em></h1>
+      <p>City Boy Caps is a reminder to stay up — no matter what the city throws at you.</p>
+    </div>
+  </div>
+
+  <div class="manifesto-section">
+    <div class="manifesto-inner">
+      <div class="manifesto-line lit">THE CITY DOESN'T WAIT FOR YOU.</div>
+      <div class="manifesto-line lit">YOU EITHER KEEP MOVING OR YOU DON'T.</div>
+      <div class="manifesto-line lit">WE MAKE HATS FOR THE ONES WHO KEEP MOVING.</div>
+      <div class="manifesto-line" style="color:#ccc;">FOR THE EARLY MORNINGS AND THE LATE NIGHTS.</div>
+      <div class="manifesto-line" style="color:#ccc;">FOR THE LONG SHIFTS AND THE LONGER DREAMS.</div>
+      <div class="manifesto-line blue" style="margin-top:40px; font-size:clamp(32px,5vw,60px); color:var(--blue);">STAY UP.</div>
+    </div>
+  </div>
+
+  <div class="story-section">
+    <div class="eyebrow">The Origin</div>
+    <h2>How It Started.</h2>
+    <p>City Boy Caps was built from a simple truth: <strong>the people who run this city deserve a hat built for them</strong> — not for the trend, not for the algorithm, but for the ones who show up every day and keep it moving.</p>
+    <p>We didn't start with investors or a focus group. We started with a feeling — the kind you get when you put on a hat that actually fits right, looks right, and says something without saying a word.</p>
+    <div class="pull">A hat is the first thing<br/>people see.<br/><em>Make it count.</em></div>
+    <p>Every cap we release is limited. We believe in making things with intention, dropping them when they're ready, and letting them find the right people.</p>
+    <p>If you're wearing City Boy Caps, you already know what Stay Up means. It's not a tagline. It's how you move through the world.</p>
+  </div>
+
+  <div class="values-section">
+    <div class="val">
+      <div class="val-n">01</div>
+      <div class="val-title">Quality Over Quantity</div>
+      <p class="val-body">We would rather make 100 perfect hats than 10,000 forgettable ones. Every stitch, every material, every colorway — deliberate.</p>
+    </div>
+    <div class="val blue-bg">
+      <div class="val-n">02</div>
+      <div class="val-title">Culture First</div>
+      <p class="val-body">We don't chase trends. We document the culture we live in. City Boy Caps will always feel more like your block than a runway.</p>
+    </div>
+    <div class="val inv">
+      <div class="val-n">03</div>
+      <div class="val-title">Community</div>
+      <p class="val-body">The people who wear City Boy Caps are the brand. We build for them, with them, because of them.</p>
+    </div>
+    <div class="val">
+      <div class="val-n">04</div>
+      <div class="val-title">Stay Up</div>
+      <p class="val-body">Two words that say everything. Keep going. Don't fold. The city is hard and beautiful and worth it.</p>
+    </div>
+  </div>
+
+  <div class="email-section">
+    <p class="ey">Join the Movement</p>
+    <h2>Stay Up<br/>with Us.</h2>
+    <p class="sub">Drop alerts, behind-the-scenes, and first looks at what's next.</p>
+    <div class="email-row">
+      <input class="e-input" type="email" placeholder="your@email.com" id="emailAbout" />
+      <button class="e-btn" onclick="submitEmail('emailAbout', this)">I'm In</button>
+    </div>
+  </div>
+</div><!-- /ABOUT -->
+
+
+<!-- ══════════════════ FAQ PAGE ══════════════════ -->
+<div class="page" id="page-faq">
+  <div class="faq-page">
+    <div class="faq-page-hero">
+      <h1>FAQ</h1>
+      <p>Everything you need to know. Anything else — hit the contact page.</p>
+    </div>
+    <div class="faq-body">
+
+      <span class="faq-cat">Orders & Shipping</span>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">How long does shipping take? <span class="faq-icon">+</span></div>
+        <div class="faq-ans">Standard shipping is 5–8 business days within the US. Expedited options available at checkout.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">Do you offer free shipping? <span class="faq-icon">+</span></div>
+        <div class="faq-ans">Yes — free standard shipping on orders over $75. Orders under $75 ship flat $6.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">Do you ship internationally? <span class="faq-icon">+</span></div>
+        <div class="faq-ans">US only right now. Sign up for our email list — international shipping announcement goes there first.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">Can I change or cancel my order? <span class="faq-icon">+</span></div>
+        <div class="faq-ans">Within 2 hours of purchase, yes. Email hello@cityboycaps.com as fast as possible with your order number.</div>
+      </div>
+
+      <span class="faq-cat">Product</span>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">What size are your hats? <span class="faq-icon">+</span></div>
+        <div class="faq-ans">One size fits most with a snapback closure. The structured front gives a clean, adjustable fit. Have a larger head (7⅝+)? Email us before ordering and we'll let you know if it'll work.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">What are the hats made of? <span class="faq-icon">+</span></div>
+        <div class="faq-ans">Structured foam/cotton-blend front panel, breathable polyester mesh back, embroidered logo. Built to last — not to be washed after one season.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">How do I care for my cap? <span class="faq-icon">+</span></div>
+        <div class="faq-ans">Hand wash cold, mild soap, air dry. No machine wash, no dryer. Steam the brim if it needs reshaping. Treat it right and it'll go the distance.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">Are drops really limited? <span class="faq-icon">+</span></div>
+        <div class="faq-ans">Yes. Fixed units per drop, no restocks. Get on the email list. That's the only way to guarantee access.</div>
+      </div>
+
+      <span class="faq-cat">Returns & Exchanges</span>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">What's your return policy? <span class="faq-icon">+</span></div>
+        <div class="faq-ans">30 days, unworn, original condition. Sale items and limited drops are final sale. Email hello@cityboycaps.com with your order number to start a return.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">My hat arrived damaged. What now? <span class="faq-icon">+</span></div>
+        <div class="faq-ans">That's on us. Email hello@cityboycaps.com within 7 days with your order number and a photo. Replacement or full refund — your choice.</div>
+      </div>
+
+    </div>
+  </div>
+</div><!-- /FAQ -->
+
+
+<!-- ══════════════════ CONTACT PAGE ══════════════════ -->
+<div class="page" id="page-contact">
+  <div class="contact-page">
+    <div class="contact-page-hero">
+      <h1>Get In<br/>Touch.</h1>
+      <p>Real people, real replies. Usually within 24 hours.</p>
+    </div>
+    <div class="contact-body">
+      <div class="contact-sidebar">
+        <div class="contact-info-label">Email</div>
+        <div class="contact-info-val"><a href="mailto:hello@cityboycaps.com">hello@cityboycaps.com</a></div>
+        <div class="contact-info-label">Response Time</div>
+        <div class="contact-info-val">24–48 Hours</div>
+        <div class="contact-info-label">Instagram</div>
+        <div class="contact-info-val"><a href="#" style="color:var(--blue);">@cityboycaps</a></div>
+        <div class="contact-note">
+          <strong>Order Issues</strong>
+          <p>Include your order number. Damaged item? Attach a photo. We'll sort it fast.</p>
+        </div>
+      </div>
+      <div class="contact-form-wrap">
+        <h3>Send a Message</h3>
+        <div class="form-row">
+          <label class="f-label">Your Name</label>
+          <input class="f-input" type="text" placeholder="First Last" />
+        </div>
+        <div class="form-row">
+          <label class="f-label">Email</label>
+          <input class="f-input" type="email" placeholder="you@email.com" />
+        </div>
+        <div class="form-row">
+          <label class="f-label">Subject</label>
+          <select class="f-select">
+            <option value="">Select a topic...</option>
+            <option>Order Issue</option>
+            <option>Return / Exchange</option>
+            <option>General Question</option>
+            <option>Wholesale / Collab</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <label class="f-label">Message</label>
+          <textarea class="f-textarea" placeholder="Tell us what's up..."></textarea>
+        </div>
+        <button class="f-submit" onclick="submitForm(this)">Send It</button>
+      </div>
+    </div>
+  </div>
+</div><!-- /CONTACT -->
+
+
+<!-- ══════════════════ FOOTER ══════════════════ -->
+<footer>
+  <div class="footer-main">
+    <div class="footer-brand">
+      <div class="logo-text"><img src="logo_nav.png" alt="City Boy Caps" style="height:48px; width:auto; filter:brightness(0) invert(1);" /></div>
+      <p>Premium urban trucker hats. Limited drops. Built for the city, by the city.</p>
+      <div class="footer-tagline">Stay Up.</div>
+    </div>
+    <div>
+      <div class="footer-col-title">Shop</div>
+      <ul class="footer-links">
+        <li><button onclick="showPage('shop')">All Products</button></li>
+        <li><button onclick="showPage('product')">The City Trucker</button></li>
+        <li><a>Coming Soon</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Company</div>
+      <ul class="footer-links">
+        <li><button onclick="showPage('about')">About</button></li>
+        <li><button onclick="showPage('faq')">FAQ</button></li>
+        <li><button onclick="showPage('contact')">Contact</button></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Legal</div>
+      <ul class="footer-links">
+        <li><a>Privacy Policy</a></li>
+        <li><a>Terms of Service</a></li>
+        <li><a>Return Policy</a></li>
+        <li><a>Shipping Info</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2024 City Boy Caps. All rights reserved.</div>
+    <div class="footer-social">
+      <a href="https://www.instagram.com/cityboycaps" target="_blank">Instagram</a>
+      <a href="https://www.tiktok.com/@cityboycaps" target="_blank">TikTok</a>
+      <a href="https://www.tiktok.com/@cityboycaps/shop" target="_blank">TikTok Shop</a>
+    </div>
+  </div>
+</footer>
+
+
+<script>
+  /* ── PAGE ROUTER ── */
+  function showPage(id) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById('page-' + id).classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }
+
+  /* ── MOBILE MENU ── */
+  function toggleMenu() {
+    document.getElementById('mobileDrawer').classList.toggle('open');
+  }
+
+  /* ── CATEGORY ── */
+  function setCat(cat) { /* placeholder for future filter logic */ }
+
+  /* ── COLOR / SKU SWITCHING ── */
+  const colorData = {
+    blue:  { img: 'sku_blue.png', sku: '3141', label: 'Blue',  sub: 'Blue — Suede Front / Mesh Back — Snapback' },
+    brown: { img: 'sku_brown.png', sku: '3138', label: 'Brown', sub: 'Brown — Suede Front / Mesh Back — Snapback' },
+    green: { img: 'sku_green.png', sku: '3139', label: 'Green', sub: 'Green — Suede Front / Mesh Back — Snapback' },
+  };
+
+  function switchColor(color, thumbEl, swatchEl) {
+    window.currentColor = color;
+    const data = colorData[color];
+
+    // Update main image
+    const mainImg = document.getElementById('pdpMainImgEl');
+    if (mainImg) mainImg.src = data.img;
+
+    // Update sub text and color label
+    const sub = document.getElementById('pdpSub');
+    if (sub) sub.textContent = data.sub;
+    const label = document.getElementById('selectedColorLabel');
+    if (label) label.textContent = data.label;
+
+    // Update thumb active state
+    if (thumbEl) {
+      document.querySelectorAll('.pdp-thumb').forEach(t => t.classList.remove('active'));
+      thumbEl.classList.add('active');
+    } else {
+      // Called from swatch — match thumb to color
+      const thumbs = document.querySelectorAll('.pdp-thumb');
+      const colorOrder = ['blue', 'brown', 'green'];
+      document.querySelectorAll('.pdp-thumb').forEach(t => t.classList.remove('active'));
+      thumbs[colorOrder.indexOf(color)]?.classList.add('active');
+    }
+
+    // Update swatch active state
+    if (swatchEl) {
+      document.querySelectorAll('.swatch').forEach(s => s.classList.remove('on'));
+      swatchEl.classList.add('on');
+    } else {
+      // Called from thumb — match swatch to color
+      document.querySelectorAll('.swatch').forEach(s => s.classList.remove('on'));
+      document.querySelector('.swatch-' + color)?.classList.add('on');
+    }
+  }
+
+  function setColor(color) {
+    // Called when navigating from shop/home card to PDP
+    setTimeout(() => switchColor(color, null, null), 50);
+  }
+
+  /* ── FAQ ── */
+  function toggleFaq(el) {
+    el.parentElement.classList.toggle('open');
+  }
+
+  /* ── FILTER PILLS ── */
+  function filterPill(btn) {
+    btn.closest('.shop-filters').querySelectorAll('.filter-pill')
+      .forEach(b => b.classList.remove('on'));
+    btn.classList.add('on');
+  }
+
+  /* ── PRODUCT THUMBS ── */
+  document.querySelectorAll('.pdp-thumb').forEach(t => {
+    t.addEventListener('click', () => {
+      t.closest('.pdp-thumbs').querySelectorAll('.pdp-thumb')
+        .forEach(x => x.classList.remove('active'));
+      t.classList.add('active');
+    });
+  });
+
+  /* ── SIZE BUTTONS ── */
+  document.querySelectorAll('.sz').forEach(b => {
+    b.addEventListener('click', () => {
+      b.closest('.sizes').querySelectorAll('.sz').forEach(x => x.classList.remove('on'));
+      b.classList.add('on');
+    });
+  });
+
+  /* ── ADD TO CART ── */
+  function addedToCart(btn) {
+    const orig = btn.textContent;
+    btn.textContent = '✓ Added to Cart';
+    btn.style.background = '#16a34a';
+    const count = document.querySelector('.cart-count');
+    if (count) count.textContent = parseInt(count.textContent || 0) + 1;
+    setTimeout(() => { btn.textContent = orig; btn.style.background = ''; }, 2200);
+  }
+  /* ── SHOPIFY INTEGRATION ── */
+  var cbcShopifyClient = null;
+  var cbcCheckoutUrl = 'https://y7c0d7-jj.myshopify.com/products/the-city-trucker';
+  var cbcVariants = { blue: null, brown: null, green: null };
+
+  (function() {
+    var scriptURL = 'https://sdks.shopifycdn.com/buy-button/latest/buy-button-storefront.min.js';
+    function loadShopify() {
+      var s = document.createElement('script');
+      s.async = true; s.src = scriptURL;
+      document.head.appendChild(s);
+      s.onload = initShopify;
+    }
+    function initShopify() {
+      cbcShopifyClient = ShopifyBuy.buildClient({
+        domain: 'y7c0d7-jj.myshopify.com',
+        storefrontAccessToken: 'a2a240c1647e2aa770b589983e0dabc7',
+      });
+      // Fetch product by ID and map variants by color name
+      var gid = 'gid://shopify/Product/10608598483238';
+      cbcShopifyClient.product.fetch(gid).then(function(product) {
+        if (!product || !product.variants) return;
+        product.variants.forEach(function(v) {
+          var t = v.title.toLowerCase();
+          if (t.indexOf('blue') !== -1) cbcVariants.blue = v.id;
+          else if (t.indexOf('brown') !== -1) cbcVariants.brown = v.id;
+          else if (t.indexOf('green') !== -1) cbcVariants.green = v.id;
+        });
+      }).catch(function() {});
+    }
+    if (window.ShopifyBuy) { initShopify(); } else { loadShopify(); }
+  })();
+
+  function cbcBuyColor(color, btn) {
+    var variantId = cbcVariants[color];
+    if (variantId) {
+      cbcShopifyClient.checkout.create().then(function(checkout) {
+        return cbcShopifyClient.checkout.addLineItems(checkout.id, [{ variantId: variantId, quantity: 1 }]);
+      }).then(function(checkout) {
+        window.open(checkout.webUrl, '_blank');
+      }).catch(function() {
+        window.open(cbcCheckoutUrl, '_blank');
+      });
+    } else {
+      window.open(cbcCheckoutUrl, '_blank');
+    }
+    if (btn) {
+      var orig = btn.textContent;
+      btn.textContent = '✓ Going to Checkout';
+      btn.style.background = '#16a34a';
+      setTimeout(function() { btn.textContent = orig; btn.style.background = ''; }, 2500);
+    }
+  }
+
+  document.querySelectorAll('.product-quick-add').forEach(btn => {
+    btn.addEventListener('click', e => {
+      e.stopPropagation();
+      var color = btn.getAttribute('data-color') || 'blue';
+      cbcBuyColor(color, btn);
+    });
+  });
+
+  /* ── EMAIL SUBMIT ── */
+  function submitEmail(inputId, btn) {
+    const input = document.getElementById(inputId);
+    if (input && input.value.includes('@')) {
+      const orig = btn.textContent;
+      btn.textContent = '✓ You\'re In';
+      btn.style.background = '#16a34a';
+      input.value = '';
+      input.placeholder = 'See you at the drop.';
+      setTimeout(() => { btn.textContent = orig; btn.style.background = ''; }, 3000);
+    }
+  }
+
+  /* ── CONTACT FORM ── */
+  function submitForm(btn) {
+    btn.textContent = '✓ Message Sent';
+    btn.style.background = '#16a34a';
+  }
+</script>
+
+</body>
+</html>
